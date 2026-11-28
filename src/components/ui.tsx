@@ -24,7 +24,7 @@ export function SectionHeading({
     <div className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}>
       <p
         className={`mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] ${
-          invert ? "text-brand-accent" : "text-brand-primary-light"
+          invert ? "text-brand-accent-light" : "text-brand-primary-light"
         }`}
       >
         <span className="h-px w-6 bg-current" aria-hidden />

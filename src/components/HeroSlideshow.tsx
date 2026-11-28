@@ -93,6 +93,8 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
                 alt={s.alt}
                 fill
                 preload={i === 0}
+                // First slide is the LCP element: fetch it ahead of everything else.
+                fetchPriority={i === 0 ? "high" : undefined}
                 placeholder="blur"
                 sizes="100vw"
                 quality={90}

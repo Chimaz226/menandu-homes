@@ -10,7 +10,8 @@
   --color-brand-primary-light: #2b77aa; /* roof blue, nudged from #2e7fb5 for 4.5:1 contrast: buttons, links, active state */
   --color-brand-primary-dark: #013a66; /* hover state for primary buttons */
   --color-brand-accent: #8ebf41; /* palm green: availability badges, small highlights */
-  --color-brand-accent-dark: #5e8a22; /* green text on white (passes AA contrast) */
+  --color-brand-accent-dark: #51771d; /* green text on light backgrounds (4.7:1 on the pale badge) */
+  --color-brand-accent-light: #a2cb63; /* green text on dark/navy backgrounds (4.65:1 on #024d87) */
   --color-brand-ink: #1a1a1a; /* body text */
   --color-brand-surface: #f7f9fa; /* off-white section backgrounds */
   --color-brand-sold: #dc2626; /* "Sold out" only */

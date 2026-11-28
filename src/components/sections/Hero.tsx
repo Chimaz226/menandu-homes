@@ -24,7 +24,7 @@ export function Hero() {
           </p>
           {/* The h1 carries the search phrase visibly (small line) plus the client's headline. */}
           <h1>
-            <span className="block text-xs font-semibold uppercase leading-relaxed tracking-[0.2em] text-brand-accent sm:text-sm">{project.seoHeading}</span>
+            <span className="block text-xs font-semibold uppercase leading-relaxed tracking-[0.2em] text-brand-accent-light sm:text-sm">{project.seoHeading}</span>
             <span className="mt-3 block whitespace-pre-line font-display text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
               {project.title}
             </span>
