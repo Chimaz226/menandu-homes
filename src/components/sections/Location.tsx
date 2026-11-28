@@ -25,7 +25,7 @@ export function Location() {
               <PinIcon />
             </span>
             <span>
-              <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/50">Site address</span>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/65">Site address</span>
               <span className="block font-semibold text-brand-primary">{project.address}</span>
             </span>
           </Reveal>
@@ -43,7 +43,7 @@ export function Location() {
               {location.landmarks.map((l) => (
                 <li key={l.name} className="flex justify-between gap-4 py-3 text-sm">
                   <span className="font-medium">{l.name}</span>
-                  <span className="text-brand-ink/60">{l.distance}</span>
+                  <span className="text-brand-ink/65">{l.distance}</span>
                 </li>
               ))}
             </ul>
@@ -72,7 +72,7 @@ export function Location() {
                 <PinIcon width={28} height={28} />
               </span>
               <p className="mt-4 font-display font-bold text-brand-primary">Map coming soon</p>
-              <p className="mt-1 text-sm text-brand-ink/60">{project.locationTag}</p>
+              <p className="mt-1 text-sm text-brand-ink/65">{project.locationTag}</p>
             </div>
           )}
         </Reveal>

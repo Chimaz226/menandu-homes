@@ -1,12 +1,8 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDownIcon } from "./icons";
-
-gsap.registerPlugin(useGSAP);
 
 type Slide = { src: StaticImageData; alt: string; position: string };
 
@@ -81,17 +77,6 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
     };
   }, [n]);
 
-  // Ken Burns on the active slide.
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(`[data-slide="${index}"] img`, { scale: 1.05 }, { scale: 1, duration: INTERVAL_MS / 1000 + 1.5, ease: "none" });
-      });
-    },
-    { scope: root, dependencies: [index], revertOnUpdate: true },
-  );
-
   return (
     <>
       <div ref={root} className="absolute inset-0" aria-roledescription="carousel" aria-label="Renders of the development">
@@ -111,7 +96,8 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
                 placeholder="blur"
                 sizes="100vw"
                 quality={90}
-                className="object-cover"
+                // Ken Burns: plain CSS (globals.css), restarts whenever a slide becomes active.
+                className={`object-cover ${i === index ? "hero-kenburns" : ""}`}
                 style={{ objectPosition: s.position }}
               />
             </div>
@@ -124,16 +110,21 @@ export function HeroSlideshow({ slides }: { slides: Slide[] }) {
         <button type="button" onClick={() => go(index - 1)} className="rounded-full p-1.5 hover:bg-white/15" aria-label="Previous image">
           <ChevronDownIcon width={16} height={16} className="rotate-90" />
         </button>
-        <div className="flex items-center gap-1.5 px-1">
+        <div className="flex items-center">
           {slides.map((s, i) => (
+            // 24px tap area around a small dot (touch-target guidance), dot itself unchanged.
             <button
               key={i}
               type="button"
               onClick={() => go(i)}
               aria-label={`Show image ${i + 1} of ${n}`}
               aria-current={i === index}
-              className={`h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-white" : "w-1.5 bg-white/50 hover:bg-white/80"}`}
-            />
+              className="group flex h-6 min-w-6 items-center justify-center px-0.5"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all ${i === index ? "w-5 bg-white" : "w-1.5 bg-white/50 group-hover:bg-white/80"}`}
+              />
+            </button>
           ))}
         </div>
         <button type="button" onClick={() => go(index + 1)} className="rounded-full p-1.5 hover:bg-white/15" aria-label="Next image">

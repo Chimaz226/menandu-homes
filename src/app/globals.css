@@ -7,7 +7,7 @@
  */
 @theme inline {
   --color-brand-primary: #024d87; /* deep house-roof blue: wordmark, headings, nav text */
-  --color-brand-primary-light: #2e7fb5; /* roof blue: buttons, links, active state */
+  --color-brand-primary-light: #2b77aa; /* roof blue, nudged from #2e7fb5 for 4.5:1 contrast: buttons, links, active state */
   --color-brand-primary-dark: #013a66; /* hover state for primary buttons */
   --color-brand-accent: #8ebf41; /* palm green: availability badges, small highlights */
   --color-brand-accent-dark: #5e8a22; /* green text on white (passes AA contrast) */
@@ -52,15 +52,42 @@ html {
 }
 
 /*
- * GSAP pre-hide (see components/Animations.tsx and lib/anim-gate.ts).
- * Hides animated elements only in the window between "JS is on" and "GSAP has
- * started", to avoid a flash. After that GSAP's inline styles take over. If
- * GSAP never starts, `.no-anim` shows everything; with reduced motion nothing
- * is ever hidden.
+ * Small CSS-only animations (no JS library on first paint).
+ * Content is never hidden waiting for scripts; the scroll animations in
+ * components/Animations.tsx load later and only touch content below the fold.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .js:not(.gsap):not(.no-anim) :is([data-reveal], [data-stagger] > *) {
-    visibility: hidden;
+  /* Hero slideshow Ken Burns: restarts each time a slide becomes active */
+  .hero-kenburns {
+    animation: hero-kenburns 4.5s linear both;
+  }
+  /* Floor plans: drawing and room list fade in when the floor or view changes */
+  .plan-fade-in {
+    animation: plan-fade-in 0.3s ease-out both;
+  }
+  .plan-room-in {
+    animation: plan-room-in 0.25s ease-out both;
+  }
+}
+
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes plan-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes plan-room-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
   }
 }
 

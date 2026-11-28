@@ -24,13 +24,13 @@ export function Payment() {
           {/* Breakdown card */}
           <Reveal className="rounded-3xl bg-white p-6 text-brand-ink shadow-2xl sm:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink/50">Sales price per unit</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink/65">Sales price per unit</p>
               <span className="rounded-full bg-brand-accent/15 px-3 py-1 text-xs font-semibold text-brand-accent-dark">
                 Payment duration: {payment.duration}
               </span>
             </div>
             <p className="mt-2 font-display text-3xl font-extrabold text-brand-primary sm:text-4xl">{formatNaira(pricing.pricePerUnit)}</p>
-            <p className="mt-1 text-xs text-brand-ink/50">{pricing.priceInWords}</p>
+            <p className="mt-1 text-xs text-brand-ink/65">{pricing.priceInWords}</p>
 
             {/* 30 / 70 split */}
             <div className="mt-6 flex h-3 overflow-hidden rounded-full bg-brand-surface" aria-hidden>
@@ -41,7 +41,7 @@ export function Payment() {
             <table className="mt-5 w-full text-sm">
               <caption className="sr-only">Payment structure</caption>
               <thead>
-                <tr className="text-left text-xs uppercase tracking-wider text-brand-ink/50">
+                <tr className="text-left text-xs uppercase tracking-wider text-brand-ink/65">
                   <th scope="col" className="pb-2 font-semibold">Payment structure</th>
                   <th scope="col" className="pb-2 text-right font-semibold">Amount</th>
                 </tr>

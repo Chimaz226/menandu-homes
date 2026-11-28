@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
-import { animGateScript } from "@/lib/anim-gate";
 import { site } from "@/content/site";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
@@ -72,11 +71,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the inline gate script adds classes to <html> before React hydrates.
-    <html lang="en-NG" className={`${inter.variable} ${montserrat.variable} antialiased`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: animGateScript }} />
-      </head>
+    <html lang="en-NG" className={`${inter.variable} ${montserrat.variable} antialiased`}>
       <body className="min-h-full font-sans">{children}</body>
     </html>
   );

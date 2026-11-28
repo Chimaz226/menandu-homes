@@ -40,7 +40,7 @@ export function Contact() {
                       <c.icon />
                     </span>
                     <span>
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/50">{c.label}</span>
+                      <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/65">{c.label}</span>
                       <span className="block font-semibold text-brand-primary">{c.value}</span>
                     </span>
                   </a>
@@ -51,7 +51,7 @@ export function Contact() {
                   <PinIcon />
                 </span>
                 <span>
-                  <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/50">Property address</span>
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/65">Property address</span>
                   <span className="block font-semibold text-brand-primary">{site.project.address}</span>
                 </span>
               </li>
@@ -61,7 +61,7 @@ export function Contact() {
                     <PinIcon />
                   </span>
                   <span>
-                    <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/50">Office</span>
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-brand-ink/65">Office</span>
                     <span className="block font-semibold text-brand-primary">{company.officeAddress}</span>
                   </span>
                 </li>

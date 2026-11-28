@@ -1,7 +1,5 @@
 "use client";
 
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from "react";
 import { site, whatsappUrl, type PlanView } from "@/content/site";
@@ -9,8 +7,6 @@ import { ChevronDownIcon, CloseIcon, WhatsAppIcon } from "../icons";
 import { SitePlan } from "../SitePlan";
 import { ZoomViewer } from "../ZoomViewer";
 import { Container, SectionHeading, SoldOutRibbon } from "../ui";
-
-gsap.registerPlugin(useGSAP);
 
 type Tab = "ground" | "first" | "second" | "site";
 
@@ -103,17 +99,9 @@ export function FloorPlans() {
   const rooms = plan ? plan.rooms[view === "end" ? "end" : "mid"] : siteFacts;
   const image = plan?.images[view];
 
-  // Cross-fade the drawing and room list whenever floor or view changes. Kept short so switching feels instant.
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-plan-image]", { autoAlpha: 0, scale: 0.98, duration: 0.3, ease: "power2.out" });
-        gsap.from("[data-plan-room]", { autoAlpha: 0, x: 12, duration: 0.25, stagger: 0.03, ease: "power2.out" });
-      });
-    },
-    { scope: stage, dependencies: [tab, view], revertOnUpdate: true },
-  );
+  // The drawing and room list fade in whenever floor or view changes: keyed on tab+view so
+  // the CSS animation (globals.css, .plan-fade-in / .plan-room-in) restarts. No JS library needed.
+  const swapKey = `${tab}-${view}`;
 
   /** If the drawing has scrolled above the pinned control bar, bring it back into view. */
   const revealPanel = () => {
@@ -207,7 +195,7 @@ export function FloorPlans() {
                   }`}
                 >
                   <span className={`block text-xs font-semibold sm:text-sm ${view === v.id ? "text-brand-primary" : "text-brand-ink/70"}`}>{v.label}</span>
-                  <span className="hidden text-[11px] text-brand-ink/50 sm:block">{v.sub}</span>
+                  <span className="hidden text-[11px] text-brand-ink/65 sm:block">{v.sub}</span>
                 </button>
               ))}
             </div>
@@ -228,9 +216,10 @@ export function FloorPlans() {
             onTouchEnd={onTouchEnd}
           >
             <div
+              key={swapKey}
               data-plan-image
               onClick={tab !== "site" ? openZoom : undefined}
-              className={`relative flex items-center justify-center ${tab !== "site" ? "cursor-zoom-in" : ""} ${wide ? "" : "h-[340px] sm:h-[480px] lg:h-[540px]"}`}
+              className={`plan-fade-in relative flex items-center justify-center ${tab !== "site" ? "cursor-zoom-in" : ""} ${wide ? "" : "h-[340px] sm:h-[480px] lg:h-[540px]"}`}
             >
               {tab === "site" ? (
                 <SitePlan className="h-auto w-full" />
@@ -255,7 +244,7 @@ export function FloorPlans() {
                 <ZoomIcon /> Enlarge
               </button>
             )}
-            <p className="mt-2 text-center text-[11px] text-brand-ink/40 lg:hidden">Tap to enlarge · swipe to change floor</p>
+            <p className="mt-2 text-center text-[11px] text-brand-ink/65 lg:hidden">Tap to enlarge · swipe to change floor</p>
           </div>
 
           {/* Room schedule */}
@@ -272,15 +261,20 @@ export function FloorPlans() {
 
             <ul className={`divide-y divide-black/10 ${wide ? "md:columns-2 md:gap-8 md:divide-y-0" : "mt-4 sm:mt-6"}`}>
               {rooms.map((r, i) => (
-                <li key={`${r.name}-${i}`} data-plan-room className="flex items-baseline justify-between gap-4 py-2.5 sm:py-3 md:break-inside-avoid">
+                <li
+                  key={`${swapKey}-${r.name}-${i}`}
+                  data-plan-room
+                  style={{ animationDelay: `${i * 30}ms` }}
+                  className="plan-room-in flex items-baseline justify-between gap-4 py-2.5 sm:py-3 md:break-inside-avoid"
+                >
                   <span className="font-medium text-brand-ink">{r.name}</span>
-                  {r.size && <span className="shrink-0 text-sm tabular-nums text-brand-ink/60">{r.size}</span>}
+                  {r.size && <span className="shrink-0 text-sm tabular-nums text-brand-ink/65">{r.size}</span>}
                 </li>
               ))}
             </ul>
 
             <div className={wide ? "" : "mt-6"}>
-              <p className="text-xs leading-relaxed text-brand-ink/50">{floorPlans.note}</p>
+              <p className="text-xs leading-relaxed text-brand-ink/65">{floorPlans.note}</p>
               <a
                 href={whatsappUrl("Hello Menandu Homes, please send me the full architectural drawings for the terrace homes.")}
                 target="_blank"
@@ -303,7 +297,7 @@ export function FloorPlans() {
             >
               <ChevronDownIcon className="shrink-0 rotate-90 text-brand-primary" />
               <span>
-                <span className="block text-[11px] uppercase tracking-wider text-brand-ink/50">Previous</span>
+                <span className="block text-[11px] uppercase tracking-wider text-brand-ink/65">Previous</span>
                 <span className="block text-sm font-semibold text-brand-primary">{prevTab.label}</span>
               </span>
             </button>
@@ -338,7 +332,7 @@ export function FloorPlans() {
           <div className="flex items-center justify-between gap-3 border-b border-black/10 px-4 py-2.5 sm:px-5 sm:py-3">
             <p className="min-w-0 truncate font-display font-bold text-brand-primary">
               {plan?.title} · {viewMeta.label}
-              <span className="ml-2 hidden text-xs font-medium text-brand-ink/50 sm:inline">{viewMeta.sub}</span>
+              <span className="ml-2 hidden text-xs font-medium text-brand-ink/65 sm:inline">{viewMeta.sub}</span>
             </p>
             <button type="button" onClick={() => dialog.current?.close()} className="rounded-full p-2 text-brand-primary hover:bg-brand-surface" aria-label="Close">
               <CloseIcon />

@@ -27,7 +27,7 @@ export function About() {
                     <span data-count={h.value} className="block font-display text-3xl font-extrabold tabular-nums text-brand-primary">
                       {h.value}
                     </span>
-                    <span className="mt-1 block text-xs leading-snug text-brand-ink/60">{h.label}</span>
+                    <span className="mt-1 block text-xs leading-snug text-brand-ink/65">{h.label}</span>
                   </dd>
                 </div>
               ))}
@@ -57,14 +57,14 @@ export function About() {
             <dl className="mt-4 divide-y divide-black/10">
               {about.details.map((d) => (
                 <div key={d.label} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
-                  <dt className="text-sm text-brand-ink/60">{d.label}</dt>
+                  <dt className="text-sm text-brand-ink/65">{d.label}</dt>
                   <dd className="font-medium text-brand-ink">{d.value}</dd>
                 </div>
               ))}
               <div className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr] sm:gap-4">
-                <dt className="text-sm text-brand-ink/60">Total development value</dt>
+                <dt className="text-sm text-brand-ink/65">Total development value</dt>
                 <dd className="font-medium text-brand-ink">
-                  {formatNaira(pricing.totalDevelopmentValue)} <span className="text-sm text-brand-ink/50">({pricing.totalUnits} units)</span>
+                  {formatNaira(pricing.totalDevelopmentValue)} <span className="text-sm text-brand-ink/65">({pricing.totalUnits} units)</span>
                 </dd>
               </div>
             </dl>

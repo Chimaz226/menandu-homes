@@ -16,13 +16,13 @@ export function PricingPanel({ className = "" }: { className?: string }) {
     <div className={`rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 sm:p-6 ${className}`}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink/50">Sales price</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-ink/65">Sales price</p>
           {pricing.oldPrice && <p className="mt-1 text-sm text-brand-ink/40 line-through">{formatNaira(pricing.oldPrice)}</p>}
           <p className="mt-1 whitespace-nowrap font-display text-2xl font-extrabold text-brand-primary sm:text-3xl">
             {formatNaira(pricing.pricePerUnit)}
-            <span className="ml-1 text-sm font-semibold text-brand-ink/50">/ unit</span>
+            <span className="ml-1 text-sm font-semibold text-brand-ink/65">/ unit</span>
           </p>
-          <p className="mt-0.5 text-[11px] text-brand-ink/50">{pricing.priceInWords}</p>
+          <p className="mt-0.5 text-[11px] text-brand-ink/65">{pricing.priceInWords}</p>
         </div>
         <span
           className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
@@ -47,7 +47,7 @@ export function PricingPanel({ className = "" }: { className?: string }) {
         })}
       </ul>
 
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-black/5 pt-3 text-xs text-brand-ink/60">
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-black/5 pt-3 text-xs text-brand-ink/65">
         <span>
           <strong className="font-semibold text-brand-ink">{deposit.percent}% deposit</strong> {formatNaira(deposit.amount)}
         </span>
