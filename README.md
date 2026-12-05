@@ -28,7 +28,7 @@ Empty fields in `site.ts` (`""`, `null`, `[]`) are **hidden** on the page, not s
 
 ## Client content
 
-The client's property profile (Nov 2026) is fully in `site.ts`: the address (Plot 43A, Udeco Medical Road, Chevy View Estate, Chevron), price (₦499m per unit, ₦2.495bn total), the 30/70 payment plan over 5 months and 2 weeks, the location advantage text, contacts (WhatsApp +234 802 233 0096; calls +234 803 321 9596 / +234 812 734 2050), the tagline and slogans.
+The client's property profile (Nov 2026) is fully in `site.ts`: the address (Plot 43A, Udeco Medical Road, Chevy View Estate, Chevron), price (₦499m per unit, ₦2.495bn total), the 30/70 payment plan over 5 months and 2 weeks, the location advantage text, contacts (WhatsApp +234 812 734 2050; calls +234 803 321 9596 / +234 802 233 0096), the tagline and slogans.
 
 Unit availability is set per unit (01–05) in `site.ts` → `units`. Mark a unit `"sold-out"` and the pricing panel updates, and the floor-plan "Sold out" ribbon appears once every unit in a view is sold.
 

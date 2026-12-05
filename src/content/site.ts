@@ -44,7 +44,7 @@ export type FloorPlan = {
   rooms: Record<Exclude<PlanView, "full">, Room[]>;
 };
 
-const whatsappNumber = "2348022330096"; // +234 802 233 0096, from the client's property profile (Nov 2026)
+const whatsappNumber = "2348127342050"; // +234 812 734 2050 (client update, Dec 2026)
 
 export const site = {
   company: {
@@ -65,8 +65,8 @@ export const site = {
 
   contact: {
     /** Telephone numbers from the client's property profile */
-    phones: ["+234 803 321 9596", "+234 812 734 2050"],
-    whatsappDisplay: "+234 802 233 0096",
+    phones: ["+234 803 321 9596", "+234 802 233 0096"],
+    whatsappDisplay: "+234 812 734 2050",
     whatsappNumber,
     whatsappMessage:
       "Hello Menandu Homes, I'm interested in the 4-bedroom terrace duplexes at Plot 43A, Chevy View Estate, Chevron. Please send me more details.",
@@ -330,7 +330,7 @@ export const site = {
       },
       {
         q: "Can I inspect the property?",
-        a: "Yes. Call +234 803 321 9596 or +234 812 734 2050, or WhatsApp +234 802 233 0096, to arrange an inspection, reservation or purchase.",
+        a: "Yes. Call +234 803 321 9596 or +234 802 233 0096, or WhatsApp +234 812 734 2050, to arrange an inspection, reservation or purchase.",
       },
     ],
   },
